@@ -1,0 +1,48 @@
+baseURL: "/"
+locale: "en-us"
+title: "MultiCOG"
+enableRobotsTXT: true
+summaryLength: 28
+
+params:
+  description: "Draft research-group website for MultiCOG at BITS Pilani."
+  affiliation: "BITS Pilani"
+  contact_email: "pratik.narang@pilani.bits-pilani.ac.in"
+  social:
+    linkedin: ""
+    google_scholar: ""
+    x: ""
+  placeholder_notice: "Initial draft - selected content awaits faculty confirmation."
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+menus:
+  main:
+    - name: "Research"
+      pageRef: "/research"
+      weight: 10
+    - name: "Projects"
+      pageRef: "/project"
+      weight: 20
+    - name: "Publications"
+      pageRef: "/publication"
+      weight: 30
+    - name: "People"
+      pageRef: "/authors"
+      weight: 40
+    - name: "News"
+      pageRef: "/news"
+      weight: 50
+  more:
+    - name: "Collaborations"
+      pageRef: "/collaboration"
+      weight: 10
+    - name: "Demos"
+      pageRef: "/demo"
+      weight: 20
+    - name: "Contact"
+      pageRef: "/contact"
+      weight: 30
