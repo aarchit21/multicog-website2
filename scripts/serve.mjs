@@ -11,7 +11,7 @@ const mime = new Map([
 ]);
 
 export function startServer({ port = 4173, quiet = false } = {}) {
-  const prefix = '/multicog-website/';
+  const prefix = `/${(process.env.PRESENTATION_ROOT || 'multicog-website').replace(/^\/+|\/+$/g, '')}/`;
   const dist = path.join(root, 'dist');
   const server = createServer((request, response) => {
     const url = new URL(request.url, 'http://localhost');

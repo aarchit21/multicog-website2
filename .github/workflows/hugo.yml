@@ -48,12 +48,18 @@ jobs:
 
       - name: Build all proposals
         run: npm run build:all
+        env:
+          PRESENTATION_ROOT: /multicog-website2/
 
       - name: Validate generated files
         run: npm run validate:static
+        env:
+          PRESENTATION_ROOT: /multicog-website2/
 
       - name: Validate browser behavior
         run: npm run validate:browser
+        env:
+          PRESENTATION_ROOT: /multicog-website2/
 
       - name: Configure Pages
         if: github.event_name == 'workflow_dispatch' && inputs.deploy

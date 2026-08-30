@@ -7,7 +7,8 @@ import { startServer } from './serve.mjs';
 process.env.PLAYWRIGHT_BROWSERS_PATH ||= path.join(root, '.tools', 'playwright');
 const { chromium } = await import('playwright');
 const { server, port } = await startServer({ port: 0, quiet: true });
-const base = `http://127.0.0.1:${port}/multicog-website/`;
+const presentationRoot = `/${(process.env.PRESENTATION_ROOT || 'multicog-website').replace(/^\/+|\/+$/g, '')}/`;
+const base = `http://127.0.0.1:${port}${presentationRoot}`;
 const installedChrome = process.platform === 'win32' && existsSync('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe')
   ? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
   : undefined;

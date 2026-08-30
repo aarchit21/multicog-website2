@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+const presentationRoot = `/${(process.env.PRESENTATION_ROOT || 'multicog-website').replace(/^\/+|\/+$/g, '')}/`;
 if (process.platform === 'win32') process.env.PLAYWRIGHT_BROWSERS_PATH ||= path.join(root, '.tools', 'playwright');
 const installedChrome = process.platform === 'win32' && existsSync('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe')
   ? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
@@ -17,7 +18,7 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   outputDir: 'test-results',
   use: {
-    baseURL: 'http://127.0.0.1:4173/multicog-website/',
+    baseURL: `http://127.0.0.1:4173${presentationRoot}`,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     reducedMotion: 'reduce',
@@ -25,7 +26,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'node scripts/serve.mjs',
-    url: 'http://127.0.0.1:4173/multicog-website/',
+    url: `http://127.0.0.1:4173${presentationRoot}`,
     reuseExistingServer: true,
     timeout: 20_000,
   },

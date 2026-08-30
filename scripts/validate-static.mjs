@@ -4,7 +4,7 @@ import { parseHTML } from 'linkedom';
 import { root } from './tooling.mjs';
 
 const dist = path.join(root, 'dist');
-const prefix = '/multicog-website/';
+const prefix = `/${(process.env.PRESENTATION_ROOT || 'multicog-website').replace(/^\/+|\/+$/g, '')}/`;
 const errors = [];
 
 async function walk(directory) {
@@ -38,7 +38,7 @@ for (const file of htmlFiles) {
   const currentPath = `${prefix}${relative.replace(/index\.html$/, '')}`;
   const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
   const designMatch = relative.match(/^(design-[1-4])\//);
-  if (designMatch && !canonical.includes(`/multicog-website/${designMatch[1]}/`)) errors.push(`${relative}: incorrect canonical URL`);
+  if (designMatch && !canonical.includes(`${prefix}${designMatch[1]}/`)) errors.push(`${relative}: incorrect canonical URL`);
   if (designMatch && !document.querySelector('meta[name="robots"][content*="noindex"]')) errors.push(`${relative}: missing noindex`);
   const text = document.body?.textContent || '';
   for (const forbidden of ['grant amount', 'funding total', 'co-pi', 'completed project']) {
