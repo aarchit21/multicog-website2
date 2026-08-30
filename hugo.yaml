@@ -5,14 +5,31 @@ enableRobotsTXT: true
 summaryLength: 28
 
 params:
-  description: "Draft research-group website for MultiCOG at BITS Pilani."
+  description: "MultiCOG is an artificial intelligence research group at BITS Pilani."
   affiliation: "BITS Pilani"
   contact_email: "pratik.narang@pilani.bits-pilani.ac.in"
+  institute_url: "https://www.bits-pilani.ac.in/"
+  variant: "hybrid"
+  designSlug: "design-4"
+  designName: "MultiCOG Hybrid"
+  designPosition: "Design 4 of 4"
+  presentationMode: true
+  presentationRoot: "/multicog-website/"
+  noindex: true
+  draftNotice: "Presentation draft - selected content awaits faculty confirmation."
+  designs:
+    - slug: "design-1"
+      short: "Design 1"
+    - slug: "design-2"
+      short: "Design 2"
+    - slug: "design-3"
+      short: "Design 3"
+    - slug: "design-4"
+      short: "Design 4"
   social:
     linkedin: ""
     google_scholar: ""
     x: ""
-  placeholder_notice: "Initial draft - selected content awaits faculty confirmation."
 
 markup:
   goldmark:

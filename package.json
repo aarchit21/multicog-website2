@@ -3,11 +3,21 @@
   "private": true,
   "scripts": {
     "build:css": "tailwindcss -i ./assets/css/tailwind.css -o ./assets/css/tailwind.generated.css --minify",
-    "watch:css": "tailwindcss -i ./assets/css/tailwind.css -o ./assets/css/tailwind.generated.css --watch"
+    "watch:css": "tailwindcss -i ./assets/css/tailwind.css -o ./assets/css/tailwind.generated.css --watch",
+    "build:all": "node ./scripts/build-all.mjs",
+    "preview:all": "node ./scripts/serve.mjs",
+    "preview:design": "node ./scripts/preview-design.mjs",
+    "screenshots:update": "node ./scripts/screenshots.mjs",
+    "validate:static": "node ./scripts/validate-static.mjs",
+    "validate:browser": "playwright test",
+    "validate": "npm run build:all && npm run validate:static && npm run validate:browser"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.62.1",
     "@tailwindcss/cli": "4.3.3",
     "@tailwindcss/typography": "0.5.20",
+    "linkedom": "0.18.12",
     "tailwindcss": "4.3.3"
   }
 }

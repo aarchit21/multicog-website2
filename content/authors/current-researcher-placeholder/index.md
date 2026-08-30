@@ -1,5 +1,6 @@
 ---
 title: "Current Researcher Placeholder"
+draft: true
 weight: 20
 category: "Current researchers"
 role: "Role placeholder"

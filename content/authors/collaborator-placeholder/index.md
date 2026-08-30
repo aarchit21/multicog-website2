@@ -1,5 +1,6 @@
 ---
 title: "Collaborator Placeholder"
+draft: true
 weight: 40
 category: "Collaborators"
 role: "Affiliation placeholder"

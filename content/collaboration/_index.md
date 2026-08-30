@@ -1,4 +1,4 @@
 ---
 title: "Collaborations"
-description: "Draft collaboration and agency-facing sections with only confirmed or placeholder content."
+description: "Confirmed research collaboration information for MultiCOG at BITS Pilani."
 ---

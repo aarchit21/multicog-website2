@@ -1,28 +1,35 @@
-# Architecture decision: keep Hugo
+# Architecture decision: shared Hugo content, four compositions
 
-Decision:
-Keep Hugo
+## Decision
 
-Reasons:
-1. Hugo materially provides shared layouts, Markdown-driven publication, project, person, research, collaboration, demo, and news pages, plus relationships between them.
-2. Hugo already supplies static GitHub Pages output, sitemap/RSS/metadata generation, and native responsive-image processing without adding visitor-side runtime cost.
-3. Four visual variants can share the same content tree and data relationships through alternate Hugo layouts or configuration; replacing Hugo would duplicate content or recreate a build system.
+Retain Hugo, Tailwind, Markdown, and vanilla JavaScript. A single content tree produces a presentation hub and four independently composed sites.
 
-Costs:
-1. Local and CI builds require Hugo Extended plus Node and Tailwind.
-2. Contributors must understand both Hugo templates and the Tailwind build command.
+## Structure
 
-Migration consequences:
-1. Keep the existing content model, routes, and GitHub Pages workflow, and migrate only templates, styling, image processing, and browser behavior.
-2. Compile one purged Tailwind stylesheet before Hugo builds, and use a shared responsive-image partial for page resources and global assets.
+- `hugo.yaml` defines shared metadata, menus, relationship data, and review defaults.
+- `variants/design-*.yaml` merge variant identity, base URL, and presentation configuration into each build.
+- `layouts/_default/` dispatches by `.Site.Params.variant`.
+- `layouts/partials/variants/` owns four separate header, home, list, detail, and footer families.
+- `layouts/partials/shared/` owns controls and behavior shared across visual systems.
+- Page-bundle images stay with content; institutional and presentation imagery stays in `assets/media/`.
+- `scripts/build-all.mjs` creates `dist/index.html` and `dist/design-1/` through `dist/design-4/`.
 
-## Options considered
+Hugo's permalink helpers generate navigation, canonical, RSS, sitemap, search, relationship, and review-switcher URLs. No template relies on a deployment-root string assembled by hand.
 
-| Option | Build/dependencies | Shared content and four designs | Images/search/metadata | Maintenance and risk | Output/runtime |
-| --- | --- | --- | --- | --- | --- |
-| Keep Hugo + Tailwind | Hugo Extended, Node, Tailwind CLI, Typography | One Markdown source and reusable layouts | Native image pipeline; existing small client-side search/filter; automatic sitemap/RSS | Lowest migration and data-consistency risk | Static, minified HTML/CSS/JS |
-| Plain HTML + Tailwind | Node and Tailwind, but many hand-authored pages | High duplication across pages and designs | Image variants, feeds, metadata, and relationship pages must be recreated | Superficially simple; highest broken-link and inconsistent-data risk | Static, with no meaningful runtime advantage over Hugo |
-| Replace Hugo with another generator | New generator, plugins, Node | Possible, but requires a full content/template migration | Depends on plugins or custom code | Migration risk without a material capability gain | Static and broadly equivalent |
-| Shared structured-data build system | Requires a generator or custom build | Correct architectural direction | Must implement rendering, images, feeds, and links | Useful only if a current system is absent | Static |
+## Content policy
 
-The fourth option describes what this repository already has: Hugo is the shared structured-data build system. Its cost is build and maintenance complexity, not browser runtime.
+The three projects, three BirdEye papers, BirdEye collaboration, news, research relationships, and confirmed Prof. Pratik Narang profile share one source. Project displays expose only title, agency, duration, and separately labelled relationship links. Unconfirmed people and the agency placeholder have `draft: true`; unavailable demos are labelled as such and expose no invented URL or capability.
+
+## Client behavior
+
+One vanilla JavaScript module uses `data-*` hooks for navigation, publication filters, search, theme, and design switching. Publication state covers `q`, `year`, `venue`, `area`, and `author`. Switching designs retains the current route and only safe query parameters.
+
+Tailwind utilities are used directly in templates. A single minified stylesheet scans every variant, presentation markup, and JavaScript state class; there is no component stylesheet reconstruction.
+
+## Selection path
+
+Choosing a final design changes configuration, not content. Disable `presentationMode`, set `noindex: false` after approval, and build the selected variant at the production base URL. The hub and review controls then disappear without template or Markdown migration.
+
+## Alternatives rejected
+
+Plain HTML would duplicate the content and relationship graph. Replacing Hugo would recreate image processing, feeds, sitemaps, metadata, and permalink behavior without a functional benefit. A client-side framework would add runtime cost to a static academic site whose interactions are small and deterministic.

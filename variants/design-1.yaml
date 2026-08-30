@@ -1,0 +1,5 @@
+params:
+  variant: "academic"
+  designSlug: "design-1"
+  designName: "Academic Classic"
+  designPosition: "Design 1 of 4"

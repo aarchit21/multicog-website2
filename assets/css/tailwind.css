@@ -4,3 +4,4 @@
 @source "../../layouts/**/*.html";
 @source "../../content/**/*.md";
 @source "../js/**/*.js";
+@source "../../presentation/**/*.html";

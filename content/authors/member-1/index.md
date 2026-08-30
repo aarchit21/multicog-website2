@@ -1,5 +1,6 @@
 ---
 title: "Member 1"
+draft: true
 weight: 20
 category: "Current researchers"
 role: "Research member"

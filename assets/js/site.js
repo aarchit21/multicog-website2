@@ -12,6 +12,7 @@
   const mobileBackdrop = document.querySelector('[data-mobile-backdrop]');
   const mobileBreakpoint = window.matchMedia('(max-width: 1050px)');
   const themeToggles = [...document.querySelectorAll('[data-theme-toggle]')];
+  const designSwitcher = document.querySelector('[data-design-switcher]');
   const themeStorageKey = 'multicog-theme';
 
   const getTheme = () => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
@@ -36,6 +37,14 @@
   themeToggles.forEach((toggle) => toggle.addEventListener('click', () => {
     setTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
   }));
+
+  designSwitcher?.addEventListener('change', () => {
+    const target = new URL(designSwitcher.value, window.location.origin);
+    ['q', 'year', 'venue', 'area', 'author'].forEach((key) => {
+      if (params.has(key)) target.searchParams.set(key, params.get(key));
+    });
+    window.location.assign(`${target.pathname}${target.search}`);
+  });
 
   const closeMore = (returnFocus = false) => {
     if (!moreToggle || !morePanel) return;

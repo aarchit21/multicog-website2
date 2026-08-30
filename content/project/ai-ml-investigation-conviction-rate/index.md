@@ -9,6 +9,8 @@ research_areas:
   - "cybersecurity"
 people:
   - "pratik-narang"
+build:
+  publishResources: false
 ---
 
 Draft placeholder - replace this section only after a public description is approved.

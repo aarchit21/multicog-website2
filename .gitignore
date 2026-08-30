@@ -6,3 +6,7 @@ resources/
 node_modules
 assets/css/tailwind.generated.css
 .hugo_cache/
+dist/
+artifacts/
+test-results/
+playwright-report/

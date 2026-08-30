@@ -1,5 +1,6 @@
 ---
 title: "Alumni Placeholder"
+draft: true
 weight: 30
 category: "Alumni"
 role: "Role placeholder"

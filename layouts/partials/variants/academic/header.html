@@ -1,0 +1,29 @@
+<header class="relative z-40 border-b border-[#bccbd8] bg-white text-[#132b45] dark:border-[#314a61] dark:bg-[#0b1d2c] dark:text-white">
+  <div class="bg-[#0b3b68] text-white">
+    <div class="mx-auto flex min-h-10 max-w-[1220px] items-center justify-between gap-4 px-4 text-[13px] sm:px-6">
+      <a class="font-semibold underline decoration-white/40 underline-offset-4 hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" href="{{ .Site.Params.institute_url }}">Birla Institute of Technology and Science, Pilani</a>
+      <span class="hidden sm:inline">Department of CSIS</span>
+    </div>
+  </div>
+  <nav class="mx-auto flex min-h-[84px] max-w-[1220px] items-center justify-between gap-5 px-4 sm:px-6" aria-label="Primary navigation">
+    {{ $logo := resources.Get "media/bits-pilani-logo.jpg" }}
+    <a class="flex min-h-11 items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17649a]" href="{{ .Site.Home.RelPermalink }}" aria-label="MultiCOG home">
+      {{ partial "responsive-image.html" (dict "image" $logo "alt" "BITS Pilani logo" "widths" (slice 50 100) "sizes" "54px" "class" "h-12 w-auto object-contain" "loading" "eager") }}
+      <span><strong class="block font-[Georgia,serif] text-[24px] leading-6">MultiCOG</strong><small class="block text-[13px] font-semibold text-[#52697d] dark:text-[#a9bdcc]">at BITS Pilani</small></span>
+    </a>
+    <div class="hidden items-center gap-1 min-[1060px]:flex">
+      {{ range .Site.Menus.main }}<a class="flex min-h-11 items-center border-b-2 border-transparent px-3 text-[15px] font-semibold hover:border-[#2f7eb3] hover:text-[#0b4f7c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17649a] aria-[current=page]:border-[#0b4f7c] aria-[current=page]:text-[#0b4f7c] dark:hover:text-[#7bd4e4] dark:aria-[current=page]:border-[#7bd4e4] dark:aria-[current=page]:text-[#7bd4e4]" href="{{ .Page.RelPermalink }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+      <div class="relative" data-more-menu><button class="flex min-h-11 items-center gap-1 px-3 text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17649a]" type="button" data-more-toggle aria-expanded="false" aria-controls="academic-more">More <span aria-hidden="true">⌄</span></button><div class="absolute right-0 top-full z-50 min-w-48 border border-[#bccbd8] bg-white p-2 shadow-xl dark:border-[#3d586e] dark:bg-[#10283a]" id="academic-more" data-more-panel hidden>{{ range .Site.Menus.more }}<a class="flex min-h-11 items-center px-3 text-[15px] font-semibold hover:bg-[#edf5fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17649a] dark:hover:bg-[#193a51]" href="{{ .Page.RelPermalink }}">{{ .Name }}</a>{{ end }}</div></div>
+      <a class="grid size-11 place-items-center rounded-sm hover:bg-[#edf5fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17649a] dark:hover:bg-[#193a51]" href="{{ (site.GetPage "/search").RelPermalink }}" aria-label="Search MultiCOG">⌕</a>
+      {{ partial "shared/theme-toggle.html" . }}
+    </div>
+    <button class="grid size-11 place-items-center border border-[#7e96aa] min-[1060px]:hidden" type="button" data-mobile-toggle aria-expanded="false" aria-controls="academic-mobile" aria-label="Open navigation"><span class="text-[23px] leading-none" aria-hidden="true">☰</span></button>
+  </nav>
+  <div class="fixed inset-0 z-50 hidden bg-[#071d35]/55 data-[state=open]:block min-[1060px]:hidden" id="academic-mobile" data-mobile-panel data-state="closed" aria-hidden="true" inert>
+    <div class="absolute inset-0" data-mobile-backdrop></div>
+    <div class="absolute inset-y-0 right-0 flex w-[min(90vw,390px)] translate-x-full flex-col bg-white p-5 shadow-2xl transition-transform data-[state=open]:translate-x-0 motion-reduce:transition-none dark:bg-[#0b1d2c]" data-mobile-drawer data-state="closed" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div class="flex min-h-14 items-center justify-between border-b border-[#bccbd8]"><strong class="font-[Georgia,serif] text-[21px]">MultiCOG navigation</strong><button class="grid size-11 place-items-center" type="button" data-mobile-close aria-label="Close navigation">✕</button></div>
+      <div class="flex flex-1 flex-col overflow-y-auto py-4"><a class="flex min-h-12 items-center border-b border-[#d8e1e8] text-[18px] font-bold" href="{{ .Site.Home.RelPermalink }}">Home</a>{{ range .Site.Menus.main }}<a class="flex min-h-12 items-center border-b border-[#d8e1e8] text-[18px] font-bold" href="{{ .Page.RelPermalink }}">{{ .Name }}</a>{{ end }}{{ range .Site.Menus.more }}<a class="flex min-h-12 items-center border-b border-[#d8e1e8] text-[18px] font-bold" href="{{ .Page.RelPermalink }}">{{ .Name }}</a>{{ end }}<a class="mt-4 flex min-h-12 items-center bg-[#0b3b68] px-4 font-bold text-white" href="{{ (site.GetPage "/search").RelPermalink }}">Search MultiCOG</a><div class="mt-4">{{ partial "shared/theme-toggle.html" . }}</div></div>
+    </div>
+  </div>
+</header>

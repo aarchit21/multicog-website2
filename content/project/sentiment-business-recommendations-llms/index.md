@@ -11,6 +11,8 @@ research_areas:
 collaboration: "birdeye-ai-lab"
 people:
   - "pratik-narang"
+build:
+  publishResources: false
 ---
 
 Draft placeholder - replace this section only after a public description is approved.
