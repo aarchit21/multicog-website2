@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ if .IsHome }}MultiCOG at BITS Pilani{{ else }}{{ .Title }} | MultiCOG at BITS Pilani{{ end }}</title>
+    <title>{{ if .IsHome }}REALM (Reasoning Engines and Learning Machines) at BITS Pilani{{ else }}{{ .Title }} | REALM at BITS Pilani{{ end }}</title>
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
     {{ if .Site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
-    <meta property="og:title" content="{{ if .IsHome }}MultiCOG at BITS Pilani{{ else }}{{ .Title }} | MultiCOG{{ end }}">
+    <meta property="og:title" content="{{ if .IsHome }}REALM (Reasoning Engines and Learning Machines) at BITS Pilani{{ else }}{{ .Title }} | REALM{{ end }}">
     <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ .Permalink }}">
@@ -14,7 +14,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="{{ .Permalink }}">
     {{ $favicon := resources.Get "media/bits-pilani-logo.jpg" }}{{ with $favicon }}<link rel="icon" type="image/jpeg" href="{{ .RelPermalink }}">{{ end }}
-    {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="MultiCOG" href="{{ .Permalink }}">{{ end }}
+    {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="REALM (Reasoning Engines and Learning Machines)" href="{{ .Permalink }}">{{ end }}
     <script>try{if(localStorage.getItem("multicog-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
     {{ $css := resources.Get "css/tailwind.generated.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

@@ -43,7 +43,7 @@ export function startServer({ port = 4173, quiet = false } = {}) {
     server.once('error', reject);
     server.listen(port, '127.0.0.1', () => {
       const actualPort = server.address().port;
-      if (!quiet) console.log(`MultiCOG preview: http://localhost:${actualPort}${prefix}`);
+      if (!quiet) console.log(`REALM preview: http://localhost:${actualPort}${prefix}`);
       resolve({ server, port: actualPort, prefix });
     });
   });

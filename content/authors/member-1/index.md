@@ -5,7 +5,7 @@ weight: 20
 category: "Current researchers"
 role: "Research member"
 status_label: "Profile placeholder"
-summary: "Profile placeholder for a current MultiCOG researcher."
+summary: "Profile placeholder for a current REALM researcher."
 interests:
   - "Natural-language processing"
 ---

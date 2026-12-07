@@ -1,6 +1,6 @@
 ---
 title: "Contact"
-description: "Contact placeholder for MultiCOG."
+description: "Contact placeholder for REALM."
 ---
 
 For the first draft, contact details are intentionally minimal.

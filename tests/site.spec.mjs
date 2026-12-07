@@ -18,7 +18,7 @@ for (const design of designs) {
         page.on('console', (message) => message.type() === 'error' && consoleErrors.push(message.text()));
         await page.setViewportSize(viewport);
         await page.goto(`${design}/`, { waitUntil: 'networkidle' });
-        await expect(page.locator('h1')).toContainText(/MultiCOG|AI systems|Researching|Intelligent systems/);
+        await expect(page.locator('h1')).toContainText(/REALM|AI systems|Researching|Intelligent systems/);
         const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth, body: parseFloat(getComputedStyle(document.body).fontSize) }));
         expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
         expect(dimensions.body).toBeGreaterThanOrEqual(16);
@@ -71,7 +71,7 @@ for (const design of designs) {
 
 test('hub links to all designs and has no serious accessibility violations', async ({ page }) => {
   await page.goto('');
-  await expect(page.locator('h1')).toContainText('MultiCOG - Website Design Proposals');
+  await expect(page.locator('h1')).toContainText('REALM - Website Design Proposals');
   await expect(page.locator('a[href*="design-"]')).toHaveCount(4);
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(results.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact))).toEqual([]);

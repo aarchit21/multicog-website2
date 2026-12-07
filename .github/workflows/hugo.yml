@@ -1,4 +1,4 @@
-name: Build MultiCOG design proposals
+name: Build REALM design proposals
 
 on:
   pull_request:

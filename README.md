@@ -1,11 +1,11 @@
-# MultiCOG website design presentation
+# REALM website design presentation
 
-This branch builds one review hub and four complete MultiCOG website proposals from a single Hugo content tree:
+This branch builds one review hub and four complete REALM website proposals from a single Hugo content tree:
 
 - `design-1`: Academic Classic
 - `design-2`: Visual AI Lab
 - `design-3`: Editorial Research
-- `design-4`: MultiCOG Hybrid
+- `design-4`: REALM Hybrid
 
 All review outputs default to `noindex`. The supplied research-lab image is identified as an illustration; the campus image is institutional context. Placeholder people and the placeholder agency remain recoverable as draft content but are excluded from normal builds and search.
 

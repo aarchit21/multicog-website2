@@ -1,17 +1,17 @@
 baseURL: "/"
 locale: "en-us"
-title: "MultiCOG"
+title: "REALM"
 enableRobotsTXT: true
 summaryLength: 28
 
 params:
-  description: "MultiCOG is an artificial intelligence research group at BITS Pilani."
+  description: "REALM (Reasoning Engines and Learning Machines) is an artificial intelligence research group at BITS Pilani."
   affiliation: "BITS Pilani"
   contact_email: "pratik.narang@pilani.bits-pilani.ac.in"
   institute_url: "https://www.bits-pilani.ac.in/"
   variant: "hybrid"
   designSlug: "design-4"
-  designName: "MultiCOG Hybrid"
+  designName: "REALM Hybrid"
   designPosition: "Design 4 of 4"
   presentationMode: true
   presentationRoot: "/multicog-website/"
