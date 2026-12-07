@@ -1,4 +1,4 @@
 ---
-title: "MultiCOG"
-description: "MultiCOG is an artificial intelligence research group at BITS Pilani."
+title: "REALM"
+description: "REALM (Reasoning Engines and Learning Machines) is an artificial intelligence research group at BITS Pilani."
 ---

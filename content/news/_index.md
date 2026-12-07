@@ -1,4 +1,4 @@
 ---
 title: "News"
-description: "Draft news updates for MultiCOG."
+description: "Draft news updates for REALM."
 ---
